@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gấu Bông AI — Trợ Lý Đồng hành cùng gia đình</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Hiệu ứng nền mây trôi dịu mắt -->
+    <div class="bg-decoration" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-shell">
+        <!-- Lớp phủ cho sidebar trên điện thoại -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- CỘT BÊN TRÁI: Linh vật & Kho tài liệu -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <span class="brand-badge">AI</span>
+                    <div>
+                        <h1>Gấu Bông</h1>
+                        <p>Đồng hành cùng gia đình</p>
+                    </div>
+                </div>
+                <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Đóng menu">✕</button>
+            </div>
+
+            <!-- Khung Linh Vật Tương Tác -->
+            <div class="mascot-card">
+                <div class="mascot-stage state-idle" id="mascotStage">
+                    <div class="thought-bubbles" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <!-- SVG Linh Vật Gấu Bông -->
+                    <svg class="mascot-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linh vật Gấu Bông">
+                        <!-- Đám mây nhỏ dưới chân -->
+                        <ellipse class="mascot-shadow" cx="90" cy="162" rx="48" ry="9" fill="rgba(139, 98, 76, 0.14)"/>
+                        <g class="bear-body-group">
+                            <!-- Tai trái & phải -->
+                            <circle cx="48" cy="52" r="21" fill="#F4C79F"/>
+                            <circle cx="48" cy="52" r="11" fill="#FFDCD1"/>
+                            <circle cx="132" cy="52" r="21" fill="#F4C79F"/>
+                            <circle cx="132" cy="52" r="11" fill="#FFDCD1"/>
+
+                            <!-- Thân tròn mũm mĩm -->
+                            <ellipse cx="90" cy="134" rx="42" ry="30" fill="#F6CCA7"/>
+                            <ellipse cx="90" cy="138" rx="26" ry="20" fill="#FFF4E8"/>
+
+                            <!-- Khăn yếm em bé màu xanh sage -->
+                            <path d="M62 118 Q90 144 118 118 Q112 135 90 138 Q68 135 62 118 Z" fill="#89C2A7"/>
+                            <circle cx="90" cy="128" r="4" fill="#FFFDF9"/>
+
+                            <!-- Tay vẫy -->
+                            <ellipse class="arm-left" cx="50" cy="128" rx="13" ry="18" transform="rotate(24 50 128)" fill="#F4C79F"/>
+                            <ellipse class="arm-right" cx="130" cy="128" rx="13" ry="18" transform="rotate(-24 130 128)" fill="#F4C79F"/>
+
+                            <!-- Đầu gấu -->
+                            <circle cx="90" cy="84" r="48" fill="#F6CCA7"/>
+
+                            <!-- Chỏm tóc mầm cây dễ thương -->
+                            <path d="M90 36 Q84 22 76 26 Q83 34 89 37 Z" fill="#89C2A7"/>
+                            <path d="M90 36 Q99 20 106 27 Q98 35 91 37 Z" fill="#6FAD8F"/>
+
+                            <!-- Mõm sáng -->
+                            <ellipse cx="90" cy="96" rx="22" ry="16" fill="#FFF4E8"/>
+
+                            <!-- Má hồng -->
+                            <ellipse class="cheeks" cx="56" cy="95" rx="9" ry="5.5" fill="#FF9E99" opacity="0.65"/>
+                            <ellipse class="cheeks" cx="124" cy="95" rx="9" ry="5.5" fill="#FF9E99" opacity="0.65"/>
+
+                            <!-- Mắt bình thường (chớp mắt) -->
+                            <g class="eyes-normal">
+                                <circle cx="70" cy="81" r="5.5" fill="#4A3831"/>
+                                <circle cx="72" cy="79" r="1.8" fill="#FFFFFF"/>
+                                <circle cx="110" cy="81" r="5.5" fill="#4A3831"/>
+                                <circle cx="112" cy="79" r="1.8" fill="#FFFFFF"/>
+                            </g>
+
+                            <!-- Mắt cười tít (^ ^) khi trả lời xong -->
+                            <g class="eyes-happy">
+                                <path d="M63 83 Q70 74 77 83" stroke="#4A3831" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                                <path d="M103 83 Q110 74 117 83" stroke="#4A3831" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                            </g>
+
+                            <!-- Mũi & Miệng -->
+                            <ellipse cx="90" cy="90" rx="6" ry="4.2" fill="#5C443B"/>
+                            <path class="mouth-smile" d="M82 99 Q90 106 98 99" stroke="#5C443B" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="mascot-status" id="mascotStatus">
+                    <span class="status-dot"></span>
+                    <span id="mascotStatusText">Sẵn sàng lắng nghe bạn</span>
+                </div>
+            </div>
+
+            <!-- Khu vực Tài Liệu Chuyên Môn -->
+            <div class="docs-section">
+                <div class="section-title-row">
+                    <h2>Kho tài liệu</h2>
+                    <span class="doc-count" id="docCount">0 file</span>
+                </div>
+                <p class="section-hint">Tải file <code>.pdf</code>, <code>.txt</code> hoặc <code>.md</code> để Gấu Bông học và tư vấn theo đúng tài liệu của bạn.</p>
+
+                <label class="upload-box" id="uploadBox" for="fileInput">
+                    <input type="file" id="fileInput" accept=".pdf,.txt,.md" hidden>
+                    <span class="upload-icon">📄</span>
+                    <span class="upload-text"><strong>Chọn file</strong> hoặc thả vào đây</span>
+                </label>
+
+                <ul class="doc-list" id="docList">
+                    <li class="doc-empty">Chưa có tài liệu nào được nạp.</li>
+                </ul>
+            </div>
+
+            <!-- Nút hành động phụ -->
+            <div class="sidebar-footer">
+                <button class="secondary-btn" id="clearChatBtn">
+                    <span>✨</span> Cuộc trò chuyện mới
+                </button>
+            </div>
+        </aside>
+
+        <!-- KHUNG CHAT CHÍNH -->
+        <main class="chat-workspace">
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Mở menu">☰</button>
+                    <div>
+                        <h2 class="chat-title">Góc Tâm Sự & Tư Vấn Gia Đình</h2>
+                        <p class="chat-subtitle">Giải đáp nhẹ nhàng, khoa học từ tài liệu của bạn</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" title="Chuyển chế độ sáng/tối">
+                        <span class="theme-icon" id="themeIcon">🌙</span>
+                        <span class="theme-label" id="themeLabel">Chế độ đêm</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Danh sách tin nhắn -->
+            <section class="chat-messages" id="chatMessages" aria-live="polite">
+                <!-- Màn hình chào mừng -->
+                <div class="welcome-card" id="welcomeCard">
+                    
+<div class="welcome-card" id="welcomeCard">
+    <div class="welcome-badge">
+        Chào bạn đến với Gấu Bông 💛
+    </div>
+
+    <h3>Hôm nay bạn muốn chia sẻ điều gì?</h3>
+
+    <p>
+        Dù là chuyện học tập, công việc, cảm xúc hay những mối
+        quan hệ trong gia đình, Gấu Bông luôn sẵn sàng lắng nghe
+        và cùng bạn tìm hướng giải quyết phù hợp.
+    </p>
+
+    <div class="quick-prompts">
+        <button class="prompt-chip"
+            data-prompt="Làm sao để các thành viên trong gia đình lắng nghe và thấu hiểu nhau hơn?">
+            💬 Làm sao để gia đình thấu hiểu nhau hơn?
+        </button>
+
+        <button class="prompt-chip"
+            data-prompt="Khi xảy ra mâu thuẫn trong gia đình, mình nên bắt đầu cuộc trò chuyện thế nào?">
+            🌷 Cách giải quyết mâu thuẫn gia đình
+        </button>
+
+        <button class="prompt-chip"
+            data-prompt="Làm sao để chia sẻ việc nhà và trách nhiệm giữa các thành viên?">
+            🏡 Chia sẻ trách nhiệm trong gia đình
+        </button>
+
+        <button class="prompt-chip"
+            data-prompt="Làm thế nào để kết nối và thấu hiểu các thành viên thuộc những thế hệ khác nhau?">
+            ❤️ Kết nối các thế hệ trong gia đình
+        </button>
+    </div>
+</div>
+            </section>
+
+            <!-- Thanh nhập tin nhắn -->
+            <footer class="chat-input-area">
+                <form class="input-wrapper" id="chatForm">
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        placeholder="Bạn muốn chia sẻ điều gì với Gấu Bông?"
+                        autocomplete="off"
+                    ></textarea>
+                    <button type="submit" class="send-btn" id="sendBtn" aria-label="Gửi tin nhắn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+                <p class="disclaimer">
+                    Thông tin mang tính tham khảo, không thay thế tư vấn từ chuyên gia phù hợp.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Thông báo nổi (Toast) -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
